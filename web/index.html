@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>py_Tutor — Gemini AI Study Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">λ</div>
+        <div>
+          <h1>py_Tutor</h1>
+          <p class="brand-subtitle">Gemini AI Study Studio</p>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Tutor mode">
+        <button
+          id="mode-socratic"
+          class="mode-btn active"
+          role="tab"
+          aria-selected="true"
+          data-mode="socratic"
+          type="button"
+        >
+          Socratic Tutor
+        </button>
+        <button
+          id="mode-quick"
+          class="mode-btn"
+          role="tab"
+          aria-selected="false"
+          data-mode="quick"
+          type="button"
+        >
+          Quick Answer (JSON)
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="new-session-btn" class="ghost-btn" type="button" title="Start a fresh session">
+          New Chat
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="mode-banner" id="mode-banner">
+        <div class="banner-copy">
+          <span class="pill" id="mode-pill">Multi-Turn • Streaming</span>
+          <span id="mode-description">
+            Guides you step-by-step with transparent reasoning and one question at a time—without spoiling the answer.
+          </span>
+        </div>
+      </section>
+
+      <section class="chat-feed" id="chat-feed" aria-live="polite">
+        <div class="empty-state" id="empty-state">
+          <h2 id="empty-title">What are we working through today?</h2>
+          <p id="empty-subtitle">
+            Share a math problem, science concept, or coding question to start a guided Socratic session.
+          </p>
+          <div class="starter-chips" id="starter-chips"></div>
+        </div>
+      </section>
+
+      <form class="composer" id="composer">
+        <textarea
+          id="prompt-input"
+          rows="1"
+          placeholder="Ask a question or share a problem (e.g., 2x + 7 = 19)..."
+          aria-label="Your question"
+          required
+        ></textarea>
+        <button id="send-btn" class="send-btn" type="submit">
+          <span>Send</span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

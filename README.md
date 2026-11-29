@@ -25,7 +25,14 @@ cp .env.example .env
 # export GEMINI_API_KEY="your_api_key_here"
 ```
 
-### 2. Interactive Tutor Mode
+### 2. Web Studio (Both Modes in Browser)
+Launch the web app combining both the Socratic Tutor and Quick Answer JSON mode:
+```bash
+python app.py
+# Open http://127.0.0.1:8000
+```
+
+### 3. Interactive Tutor Mode (CLI)
 Run the tutor as an interactive terminal assistant:
 ```bash
 python tutor.py
